@@ -22,7 +22,7 @@ jobs:
 
       - name: Prepara os arquivos da release
         run: |
-          cp app/build/outputs/apk/debug/app-debug.apk AfnSound.apk
+          cp app/build/outputs/apk/debug/app-arm64-v8a-debug.apk AfnSound.apk
           echo '{"versionCode": ${{ github.run_number }}, "versionName": "0.1.${{ github.run_number }}"}' > latest.json
 
       - name: Publica a release "latest"

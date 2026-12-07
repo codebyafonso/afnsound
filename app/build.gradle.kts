@@ -21,6 +21,16 @@ android {
         }
     }
 
+    // APKs separados por arquitetura: o celular usa só o arm64 (~90 MB em vez de ~170 MB).
+    splits {
+        abi {
+            isEnable = true
+            reset()
+            include("arm64-v8a", "x86_64")
+            isUniversalApk = true
+        }
+    }
+
     signingConfigs {
         // Keystore fixa no repositório: o PC e o CI assinam igual, e o celular
         // aceita a atualização por cima sem desinstalar.
